@@ -1,0 +1,42 @@
+# Map generation
+Mpa generation is seperated in several component.
+
+## HeightMap generation
+The first step is to generate the height at any point of the map (ie a height map). 
+The result is a table of float with values between 0 and 1. 
+Several method exist for genering a such a heightmap. 
+- DiamondSquare 
+- Simplex (SimplexGeneration)
+- Cellular
+- Flat (FlatGeneration)
+The map is flat with a given value
+- Particle Deposition (HexParticleDeopositionGeneration)
+- Fault Line Generation (FaultLinesGeneration)
+Something that I tried : You split the map in two part along a random line, and move one side up, and another one down. You do this a number of time. 
+
+## HeightMap Operation
+Those operation change the height of the heightmap
+- HexBlur (HexBlurOperation)
+ change the height of any point to the mean value of the neighbours, with varying coefficient
+- Erosion (FastErosionOperation)
+perform a fast erosion of the map. This is done by moving a part of the dirt on a case to the lowest neighbour is the step is steep enough. This is done for all points of the heightmap, a number of time.
+- Island Operation (IslandOperation)
+- PowerOperation (PowerOperation)
+Change the height of each point of the map to its nth power. The higher the power, the steeper the map will become.
+
+## Map operation
+The operations are used to set the value for other data that the height. The heightMap generation could (should) be considered a Map operation. Map operation are sometime Order specific : Biome determination needs the temperature and humidity to be set (by such operation)
+- WaterLevel
+Determine which height form the limit between water and ground. Define for each cell of the map the distance to the nearest water cell.
+- Elevation 
+Transform the height into a elevation (stepped height)
+- Temperature 
+set the temperature of each cell (float 0f-1f) depending on the latitude (hotter in center of the map, colder at the top and bottom), the presence of nearby water (slighty cooler if near water), altitude and slight variation from a simplex map.
+- Humidity
+Set the humidity of each cell depending one the distance to water. (0.98^^distance). This does not take into account the height, wind and so on...
+- Fertility
+set the Soil Fertility base on a simplex map
+- Path Operation (technical one)
+perform a set of Path calculation from each point on the periphery to its opposite. Each traversed cell see its value slightly increased. This allow to see the most used path
+- City operation
+Using the fertility, Path informlation, humidity, temperature
