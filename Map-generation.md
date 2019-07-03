@@ -5,14 +5,14 @@ Mpa generation is seperated in several component.
 The first step is to generate the height at any point of the map (ie a height map). 
 The result is a table of float with values between 0 and 1. 
 Several method exist for genering a such a heightmap. 
-- Flat (FlatGeneration)
+- **Flat** (FlatGeneration)
 The map is flat with a given value. Not really useful except to initialize the map.
 - DiamondSquare 
 - Simplex (SimplexGeneration)
 - Cellular
-- Particle Deposition (HexParticleDeopositionGeneration)
+- **Particle Deposition** (HexParticleDeopositionGeneration)
 a/ You set a random cell as the current one. b/ You elevate the terrain on the current cell. c/ Then you choose a random neigbor and move to it. d / Repeat a given number of time operation b/ to c/. e/ repeat from a/ a number of time.
-- Fault Line Generation (FaultLinesGeneration)
+- **Fault Line** (FaultLinesGeneration)
 Something that I tried : You split the map in two part along a random line, and move one side up, and another one down. You do this a number of time. 
 
 ## HeightMap Operation
