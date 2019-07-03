@@ -39,4 +39,4 @@ set the Soil Fertility base on a simplex map
 - Path Operation (technical one)
 perform a set of Path calculation from each point on the periphery to its opposite. Each traversed cell see its value slightly increased. This allow to see the most used path
 - City operation
-Using the fertility, Path informlation, humidity, temperature
+Using the fertility, Path informlation, humidity & temperature, find the best place for a city in the map. No city can be placed too near another one (radius of 1/10 of the map).
