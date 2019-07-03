@@ -31,7 +31,7 @@ Determine which height form the limit between water and ground. Define for each 
 - Elevation 
 Transform the height into a elevation (stepped height)
 - Temperature 
-set the temperature of each cell (float 0f-1f) depending on the latitude (hotter in center of the map, colder at the top and bottom), the presence of nearby water (slighty cooler if near water), altitude and slight variation from a simplex map.
+set the temperature of each cell (float 0f-1f) depending on the latitude (hotter in center of the map, colder at the top and bottom) (from 45° to -20°), altitude (-1.2°/ elevation) and slight variation from a simplex map (0 to 2°).
 - Humidity
 Set the humidity of each cell depending one the distance to water. (0.98^^distance). This does not take into account the height, wind and so on...
 - Fertility
