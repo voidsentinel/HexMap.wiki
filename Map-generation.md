@@ -16,9 +16,9 @@ set the temperature of each cell depending on the latitude (hotter in center of 
 Set the humidity of each cell depending one the distance to water. (0.98^^distance). This does not take into account the height, wind and so on... (but should, since any part of a map without water become dry rapidly)
 - **Fertility** (`FertilityMapOperation`)
 set the Soil Fertility base on a simplex map. Should use the biome to get a bas evalue, with the simplex indicating small variations)
-- **Path **(`PathMapOperation`)
+- **Path** (`PathMapOperation`)
 A technical operation that the used would not see directly the result. Perform a set of Path calculation from each point on the periphery to its opposite. Each traversed cell see its value slightly increased. This allow to see the most used path
-- City (CityMapOperation) 
+- **City** (`CityMapOperation`) 
 Using the fertility, Path informlation, humidity & temperature, find the best place for a city in the map. No city can be placed too near another one (radius depding one the size of the city). 4 'Big' cities are placed at the 4 best pace, each with an exclusion radius of 1/8 of the map width, and 2 smaller cities are placed in each quarter of the map with an exclusion radius of 1/16 of the map (ie 8 small cities).
 
 ## HeightMap generation
