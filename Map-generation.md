@@ -11,7 +11,7 @@ Determine which height form the limit between water and ground, depending on a %
 - **Elevation** (`ElevationMapOperation`)
 Transform the height into a elevation (stepped height)
 - **Temperature** (`TemperatureMapOperation`)
-set the temperature of each cell depending on the latitude (hotter in center of the map, colder at the top and bottom) (from 45° to -20°), altitude (-0.4°/ 100m) and slight variation from a simplex map (0 to 5°).
+set the temperature of each cell depending on the latitude (hotter in center of the map, colder at the top and bottom) (from 45° to -20°), altitude (-0.4°/ 100m) and slight variation from a simplex map (-5 to 5°).
 ![Temperature operation exmaple](https://i.imgur.com/WhGpXQD.png)
 - **Humidity** (`HumidityMapOperation`)
 Set the humidity of each cell depending one the distance to water. (0.98^distance)*75% and a simplex map (25%). This does not take into account the height, wind and so on... (but should, since any part of a map without water become dry rapidly)
