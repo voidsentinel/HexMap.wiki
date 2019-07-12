@@ -5,17 +5,20 @@ The full map generation is performed by a sequential set of *map operations* tha
 The operations are used to set one of the value for each cell of the map. Map operation are sometime order-specific : Biome determination needs the temperature and humidity to be set (by such operation)
 - **Height** (`HeightMapOperation`)
 This operation generate a heightfield and use if to set the height attribute of the cells. This is the first operation that should be performed. 
-HeightOperation take a set of heightmap generation object (see later), add the result of the generation for each element of the set. The heightmap is then normalized : DiamondSquare  and Cellular result in a heightmap coming half from the first method and half the second. A set of heightmap operation (see later) can be added to change the values.
+HeightMapOperation take a set of heightmap generation object (see later), add the result of the generation for each element of the set. The heightmap is then normalized : DiamondSquare  and Cellular result in a heightmap coming half from the first method and half the second. A set of heightmap operation (see later) can be added to change the values.
 - **WaterLevel** (`WaterLevelMapOperation`)
 Determine which height form the limit between water and ground, depending on a % of water cells. Define for each cell of the map the distance to the nearest water cell.
 - **Elevation** (`ElevationMapOperation`)
 Transform the height into a elevation (stepped height)
 - **Temperature** (`TemperatureMapOperation`)
 set the temperature of each cell depending on the latitude (hotter in center of the map, colder at the top and bottom) (from 45° to -20°), altitude (-0.4°/ 100m) and slight variation from a simplex map (0 to 5°).
+![Temperature operation exmaple](https://i.imgur.com/7Goj7Xg.png)
 - **Humidity** (`HumidityMapOperation`)
 Set the humidity of each cell depending one the distance to water. (0.98^distance)*75% and a simplex map (25%). This does not take into account the height, wind and so on... (but should, since any part of a map without water become dry rapidly)
+![Humidity operation example](https://i.imgur.com/NgzpDgx.png)
 - **Fertility** (`FertilityMapOperation`)
 set the Soil Fertility base on a simplex map. Should use the biome to get a bas evalue, with the simplex indicating small variations)
+![Fertility operation example](https://i.imgur.com/7Goj7Xg.png)
 - **Path** (`PathMapOperation`)
 A technical operation that the used would not see directly the result of. Perform a set of Path calculation from each point on the periphery to its opposite. Each traversed cell see its value slightly increased. This allow to see the most used path
 - **City** (`CityMapOperation`) 
@@ -25,21 +28,23 @@ Using the fertility, Path informlation, humidity & temperature, find the best pl
 This operation generate the height at any point of the map (ie a height map). 
 The result is a table of float with values between 0 and 1. 
 Several method exist for genering a such a heightmap. 
-- **Flat** (FlatGeneration)
+- **Flat** (`FlatGeneration`)
 The map is flat with a given value. Not really useful except to initialize the map.
-- **DiamondSquare** (DiamondSquareGeneration)
+- **DiamondSquare** (`DiamondSquareGeneration`)
 This use the common DiamlondSquare algoritm to generate the heightmap. Since our map can be non-square, the method is used for a square whose size is the biggest side of the original map, and then clipped to the original size.
 ![DiamondSquare generation example](https://i.imgur.com/cqy41G5.png)
-- **Perlin** (PerlinGeneration)
+- **Perlin** (`PerlinGeneration`)
 This use a simple perlin noise. The x and y position are scaled down by a coefficent and moved by an offset (both beeing set in the constructor)
 ![Perlin generation example](https://i.imgur.com/fPF5Mlk.png)
 - **Cellular**
-- Particle Deposition (HexParticleDeopositionGeneration)
+- Particle Deposition (`HexParticleDeopositionGeneration`)
 a/ You set a random cell as the current one. b/ You elevate the terrain on the current cell. c/ Then you choose a random neigbor and move to it. d / Repeat a given number of time operation b/ to c/. e/ repeat from a/ a number of time.
-- **Fault Line** (FaultLinesGeneration)
+- **Fault Line** (`FaultLinesGeneration`)
 Split the map in two part along a random line, move one side up, and the other one down. This is performed a number of time. This works quite well, but the last lines hare pretty visible on the map, as there are no subsequent line to break them. 
 ![FaultLine generation example](https://i.imgur.com/Fkr3D1P.png)
-Those class should return a float[][] with values from 0 to 1. 
+
+As noted before, the HeightMapOperation can combine several generation method, with coefficient. This allow for one method to limit the disavantage of the others. For exmaple a Perlin noise can rmeove the visibles lines problem of the FaultLine method.
+![combined method example 1](https://i.imgur.com/QjVkf2Z.png)
 
 ## HeightMap Operation
 Those operation change the height of the heightmap
