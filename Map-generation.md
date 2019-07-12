@@ -21,7 +21,7 @@ set the Soil Fertility base on a simplex map. Should use the biome to get a bas 
 ![Fertility operation example](https://i.imgur.com/7Goj7Xg.png)
 - **Path** (`PathMapOperation`)
 A technical operation whose result shoudl / will not be directly used by the end user. Perform a set of Path calculation from each point on the periphery to its opposite. Each traversed cell see its value slightly increased. This allow to see the most used path. In the following image, the darker the cell is, the highest the number of path that goes by it.
-![Path operation example](https://i.imgur.com/AQS09Zb.png)
+![Path operation example](https://i.imgur.com/t2HlFnK.png)
 - **City** (`CityMapOperation`) 
 Using the fertility, Path informlation, humidity & temperature, find the best place for a city in the map. No city can be placed too near another one (radius depding one the size of the city). 4 'Big' cities are placed at the 4 best pace, each with an exclusion radius of 1/8 of the map width, and 2 smaller cities are placed in each quarter of the map with an exclusion radius of 1/16 of the map (ie 8 small cities).
 
