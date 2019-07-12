@@ -20,7 +20,7 @@ Set the humidity of each cell depending one the distance to water. (0.98^distanc
 set the Soil Fertility base on a simplex map. Should use the biome to get a bas evalue, with the simplex indicating small variations)
 ![Fertility operation example](https://i.imgur.com/7Goj7Xg.png)
 - **Path** (`PathMapOperation`)
-A technical operation whose result shoudl / will not be directly used by the end user. Perform a set of Path calculation from each point on the periphery to its opposite. Each traversed cell see its value slightly increased. This allow to see the most used path. In the following image, the darker the cell is, the highest the number of path that goes by it.
+A technical operation whose result should not be directly used by the end user. Perform a set of Path calculation from each point on the periphery to its opposite. Each traversed cell see its value slightly increased. This allow to see the most used path, which is useful to generate cities/empire. In the following image, the darker the cell is, the highest the number of path that goes by it.
 ![Path operation example](https://i.imgur.com/t2HlFnK.png)
 - **City** (`CityMapOperation`) 
 Using the fertility, Path informlation, humidity & temperature, find the best place for a city in the map. No city can be placed too near another one (radius depding one the size of the city). 4 'Big' cities are placed at the 4 best pace, each with an exclusion radius of 1/8 of the map width, and 2 smaller cities are placed in each quarter of the map with an exclusion radius of 1/16 of the map (ie 8 small cities).
@@ -28,7 +28,7 @@ Using the fertility, Path informlation, humidity & temperature, find the best pl
 ## HeightMap generation
 This operation generate the height at any point of the map (ie a height map). 
 The result is a table of float with values between 0 and 1. 
-Several method exist for genering a such a heightmap. 
+Several method exist for genering a such a heightmap (_all examples are 256*128 cells_). 
 - **Flat** (`FlatGeneration`)
 The map is flat with a given value. Not really useful except to initialize the map.
 - **DiamondSquare** (`DiamondSquareGeneration`)
