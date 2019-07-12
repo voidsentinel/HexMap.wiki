@@ -50,7 +50,6 @@ As noted before, the HeightMapOperation can combine several generation method, w
 - another map, generated with DiamondSquare (0.5f), Perlin (0.25f) FaultLine (0.25f)
 ![Combined generation example 2](https://i.imgur.com/X5e6fya.png)
 - and last a map with cellular (0.33f) and DiamondSquare (0.66f)
-![](https://i.imgur.com/wioe9Ams.png)![](https://i.imgur.com/cqy41G5s.png)
 ![Combined generation example 3](https://i.imgur.com/19TUy7a.png)
 ## HeightMap Operation
 Those operation change the height of the heightmap
