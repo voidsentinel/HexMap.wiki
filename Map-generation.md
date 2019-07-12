@@ -27,14 +27,18 @@ The result is a table of float with values between 0 and 1.
 Several method exist for genering a such a heightmap. 
 - **Flat** (FlatGeneration)
 The map is flat with a given value. Not really useful except to initialize the map.
-- DiamondSquare 
-- Simplex (SimplexGeneration)
-- Cellular
-- **Particle Deposition** (HexParticleDeopositionGeneration)
+- **DiamondSquare** (DiamondSquareGeneration)
+This use the common DiamlondSquare algoritm to generate the heightmap. Since our map can be non-square, the method is used for a square whose size is the biggest side of the original map, and then clipped to the original size.
+![DiamondSquare generation example](https://i.imgur.com/cqy41G5.png)
+- **Perlin** (PerlinGeneration)
+This use a simple perlin noise. The x and y position are scaled down by a coefficent and moved by an offset (both beeing set in the constructor)
+![Perlin generation example](https://i.imgur.com/fPF5Mlk.png)
+- **Cellular**
+- Particle Deposition (HexParticleDeopositionGeneration)
 a/ You set a random cell as the current one. b/ You elevate the terrain on the current cell. c/ Then you choose a random neigbor and move to it. d / Repeat a given number of time operation b/ to c/. e/ repeat from a/ a number of time.
 - **Fault Line** (FaultLinesGeneration)
-Split the map in two part along a random line, move one side up, and the other one down. This is performed a number of time. 
-
+Split the map in two part along a random line, move one side up, and the other one down. This is performed a number of time. This works quite well, but the last lines hare pretty visible on the map, as there are no subsequent line to break them. 
+![FaultLine generation example](https://i.imgur.com/Fkr3D1P.png)
 Those class should return a float[][] with values from 0 to 1. 
 
 ## HeightMap Operation
