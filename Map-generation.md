@@ -44,9 +44,13 @@ a/ You set a random cell as the current one. b/ You elevate the terrain on the c
 Split the map in two part along a random line, move one side up, and the other one down. This is performed a number of time. This works quite well, but the last lines hare pretty visible on the map, as there are no subsequent line to break them. 
 ![FaultLine generation example](https://i.imgur.com/Fkr3D1P.png)
 
-As noted before, the HeightMapOperation can combine several generation method, with coefficient. This allow for one method to limit the disavantage of the others. For exmaple a Perlin noise can rmeove the visibles lines problem of the FaultLine method.
+As noted before, the HeightMapOperation can combine several generation method, with coefficient. This allow for one method to limit the disavantage of the others. 
+- For example a Perlin noise can rmeove the visibles lines problem of the FaultLine method.
 ![combined method example 1](https://i.imgur.com/QjVkf2Z.png)
-
+- another map, generated with DiamondSquare (0.5f), Perlin (0.25f) FaultLine (0.25f)
+![Combined generation example 2](https://i.imgur.com/X5e6fya.png)
+- and last a map with cellular (0.33f) and DiamondSquare (0.66f)
+![Combined generation example 3](https://i.imgur.com/19TUy7a.png)
 ## HeightMap Operation
 Those operation change the height of the heightmap
 - **HexBlur** (HexBlurOperation)
