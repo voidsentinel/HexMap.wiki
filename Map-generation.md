@@ -43,7 +43,7 @@ This use a simple perlin noise. The x and y position are scaled down by a coeffi
 a/ You set a random cell as the current one. b/ You elevate the terrain on the current cell. c/ Then you choose a random neigbor and move to it. d / Repeat a given number of time operation b/ to c/. e/ repeat from a/ a number of time.
 ![Deposition generation example](https://i.imgur.com/4cr98Z0.png)
 - **Fault Line** (`FaultLinesGeneration`)
-Split the map in two part along a random line, move one side up, and the other one down. This is performed a number of time. This works quite well, but the last lines hare pretty visible on the map, as there are no subsequent line to break them. 
+Split the map in two part along a random line, move one side up, and the other one down. This is performed a number of time. This works quite well, but the last lines are pretty visible on the map, as there are no subsequent lines to break them. 
 ![FaultLine generation example](https://i.imgur.com/Fkr3D1P.png)
 
 As noted before, the HeightMapOperation can combine several generation method, with coefficient. This allow for one method to limit the disavantage of the others. 
