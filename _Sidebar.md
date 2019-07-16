@@ -1,5 +1,4 @@
 ## [Map Generation](https://github.com/voidsentinel/HexMap/wiki/Map-generation)
-***
-### Map Operation
+### [Map Operations](https://github.com/voidsentinel/HexMap/wiki/Map-generation#map-operation)
 ### HeightMap generation
 ### HeightMap operation
