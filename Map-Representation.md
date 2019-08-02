@@ -22,5 +22,10 @@ This representation is a variation on the first one, with more vertices. If the 
 We need more point, because a side could be at the same height between 2 hex, but the two direction around this side are at another level. In this case, the rule described would make the two point our (same-level) direction share with the two other (non-same-level) directions darker (since those point belongs to direction at a different level), meaning the direction would be darker .
 ![Low quality Hex](https://i.imgur.com/V7cWmMq.png)
 
+While this may seem nothing, at the map level this gives a real impression :
+
+![Very Low Map](https://i.imgur.com/7M4Ci8T.png)
+![Low Map](https://i.imgur.com/eGzTrYO.png)
+
 
   
