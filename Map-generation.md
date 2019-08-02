@@ -55,6 +55,11 @@ As noted before, the HeightMapOperation can combine several generation method, w
 ![Combined generation example 3](https://i.imgur.com/19TUy7a.png)
 ## HeightMap Operation
 Those operation change the height of the heightmap
+- **Seamless** (TorizeOperation)
+This operation try to take the map and make it seamless on one or two axis. To do this, each cell on one side is changed to a mean from itself (55%) and the corresponding cell on the oposite side, as if the two were close (ie the map was a torus)
+
+Before :![Map before operation](https://i.imgur.com/LL9Wrau.png)
+After : ![Map after the operation](https://i.imgur.com/Jflp2CX.png)
 - **HexBlur** (HexBlurOperation)
  change the height of any point to the mean value of the neighbours, with varying coefficient
 - **Erosion** (FastErosionOperation)
