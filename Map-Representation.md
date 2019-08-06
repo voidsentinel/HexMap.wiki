@@ -27,5 +27,13 @@ While this may seem nothing, at the map level this gives a real impression :
 ![Very Low Map](https://i.imgur.com/7M4Ci8T.png)
 ![Low Map](https://i.imgur.com/eGzTrYO.png)
 
+# Colors
+The map use a colorExtractor on each cell to get the cell's color. Depending on the mesh used (see above), the color is used differently. However The colorExtractor can get any data of the cell, as long as it returns a color. It can get the biome, the height, the tempertaure, the humidity...
 
+Which mean that for a given mesh, we can regenerate the colors (and only the colors) to get a different visualisation. All the images in the "Generation" part of theis wiki use such extractors. for example, the following map use the humidity and temperrature extractors : 
+![Humidity map](https://i.imgur.com/NgzpDgx.png)
+![Temperature map](https://i.imgur.com/WhGpXQD.png)
   
+Those extractor get a value between 0 and 1 for each of the data, and use this as a % of the length of an image. This give a pixel, whose color is returned by the extractor. By changing the file/image we can get different feeling for a data, and by changing the data extracted and the file we can get a new representation.
+
+![Temperature scale](https://i.imgur.com/yDxRbPR.png)
