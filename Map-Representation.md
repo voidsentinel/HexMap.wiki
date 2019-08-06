@@ -38,6 +38,6 @@ Which mean that for a given mesh, we can regenerate the colors (and only the col
 ![Humidity map](https://i.imgur.com/NgzpDgx.png)
 ![Temperature map](https://i.imgur.com/WhGpXQD.png)
   
-Those extractor get a value between 0 and 1 for each of the data, and use this as a % of the length of an image. This give a pixel, whose color is returned by the extractor. By changing the file/image we can get different feeling for a data, and by changing the data extracted and the file we can get a new representation.
+Those extractor get a value between 0 and 1 for each of the data, and use this as a % of the length of an image. This give a pixel, whose color is returned by the extractor. By changing the file/image we can get different feeling for a data, and by changing the data extracted and the file we can get a new representation. The base class for this is [FileMappedColorExtractor.java](https://github.com/voidsentinel/HexMap/blob/master/HexMap/src/org/voidsentinel/hexmap/view/mapColor/FileMappedColorExtractor.java)
 
 ![Temperature scale](https://i.imgur.com/yDxRbPR.png)
