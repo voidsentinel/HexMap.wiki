@@ -6,7 +6,7 @@ Each representation contains several parts that are linked:
 # Mesh
 There are several way to present a hex cell on a screen
 
-## Simple version (Very Low Quality, 2 versions)
+## Simple version (Very Low Quality)
 This representation is the simplest that we can get. The idea is, for each cell, to create 7 points so as to form the flat part of the hex (1 point at the centre, and 6 on the periphery). Then, for each direction we will add a vertical wall if the source cell is higher than the cell in this direction. The color of the cell is used for the top, and a darker shade for the wall
 
 ![Flat Hex](https://i.imgur.com/7elrgBU.png)
@@ -32,9 +32,9 @@ While this may seem nothing, at the map level this gives a real impression :
 ![Low Map](https://i.imgur.com/eGzTrYO.png)
 
 # Colors
-The map use a colorExtractor on each cell to get the cell's color. Depending on the mesh used (see above), the color is used differently. However The colorExtractor can get any data of the cell, as long as it returns a color. It can get the biome, the height, the tempertaure, the humidity...
+The map use a colorExtractor on each cell to get the cell's color. Depending on the mesh used (see above), the color is used differently (for example, the Low version of the map the color for the hex, with a darker version on the edges where height change). However The colorExtractor can get any data of the cell, as long as it returns a color. It can get the biome, the height, the tempertaure, the humidity...
 
-Which mean that for a given mesh, we can regenerate the colors (and only the colors) to get a different visualisation. All the images in the "Generation" part of theis wiki use such extractors. for example, the following map use the humidity and temperrature extractors : 
+Which mean that for a given mesh, we can regenerate the colors (and only the colors) to get a different visualisation. All the images in the "Generation" part of theis wiki use such extractors. For example, the following map use the humidity and temperrature extractors : 
 ![Humidity map](https://i.imgur.com/NgzpDgx.png)
 ![Temperature map](https://i.imgur.com/WhGpXQD.png)
   
