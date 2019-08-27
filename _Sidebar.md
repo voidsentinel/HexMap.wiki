@@ -2,7 +2,7 @@
 ### [Map Generation](https://github.com/voidsentinel/HexMap/wiki/Map-generation)
 * [Map Operations](https://github.com/voidsentinel/HexMap/wiki/Map-generation#map-operation)
 * [HeightMap Generation](https://github.com/voidsentinel/HexMap/wiki/HeightMap-generation)
-* [HeightMap Operations](https://github.com/voidsentinel/HexMap/wiki/Map-generation#heightmap-operation)
+* [HeightMap Operations](https://github.com/voidsentinel/HexMap/wiki/HeighMap-operations)
 ### [Map Representation](https://github.com/voidsentinel/HexMap/wiki/Map-representation)
 * [Mesh Generation](https://i.imgur.com/eGzTrYO.png)
 * [Colors](https://github.com/voidsentinel/HexMap/wiki/Map-Representation#colors)
