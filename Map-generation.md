@@ -2,7 +2,7 @@
 The full map generation is performed by a sequential set of *map operations* that modify the cells attributes
 ![Map generation example](https://i.imgur.com/QjVkf2Z.png)
 ## Map operation
-Map operations are used to set one of the value for each cell of the map. One operation may set the humidity, another one the temperature and so on...Map operation are sometime order-specific : Biome determination for example needs the temperature and humidity to be set by such operation before beeing able to get called.
+Map operations are used to set one value for each one of the map's cell. One operation may set the humidity, another one the temperature and so on...Map operation are sometime order-specific : Biome determination for example needs the temperature and humidity to be set by such operation before beeing able to get called.
 - **Height** (`HeightMapOperation`)
 This operation generate a heightfield and use if to set the height attribute of the cells. This is the first operation that should be performed. 
 HeightMapOperation take a set of [heightmap generation objects](https://github.com/voidsentinel/HexMap/wiki/HeightMap-generation) (see later), add the result of the generation for each element of the set. The heightmap is then normalized : DiamondSquare  and Cellular result in a heightmap coming half from the first method and half the second. A set of [heightmap operations](https://github.com/voidsentinel/HexMap/wiki/HeighMap-operations) (see later) can be added to change the values using different methods, such as a Blur.
