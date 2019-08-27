@@ -45,6 +45,9 @@ a/ You set a random cell as the current one. b/ You elevate the terrain on the c
 - **Fault Line** (`FaultLinesGeneration`)
 Split the map in two part along a random line, move one side up, and the other one down. This is performed a number of time. This works quite well, but the last lines are pretty visible on the map, as there are no subsequent lines to break them. 
 ![FaultLine generation example](https://i.imgur.com/Fkr3D1P.png)
+- **FaultCircle**(`FaultCirclesGeneration`)
+In the same way as the FaultLine, we create a number of random circle on the map and randomly move the content up or down. In the following screenshot, we used a square distance (meaning that we work on x/z coordinate), not on a hex one. This is because in hex dsiatnce we have a more "square" circle, leading to very visible artefact. Not to say that therer are no artefact here, but for a single method, the result is OK
+![FaultCircle generation example](https://i.imgur.com/fRs1peN.png)
 
 As noted before, the HeightMapOperation can combine several generation method, with coefficient. This allow for one method to limit the disavantage of the others. 
 - For example a Perlin noise can rmeove the visibles lines problem of the FaultLine method.
@@ -61,7 +64,12 @@ This operation try to take the map and make it seamless on one or two axis. To d
 Before :![Map before operation](https://i.imgur.com/LL9Wrau.png)
 After : ![Map after the operation](https://i.imgur.com/Jflp2CX.png)
 - **HexBlur** (HexBlurOperation)
- change the height of any point to the mean value of the neighbours, with varying coefficient
+ change the height of any point to the mean value of the neighbours, with varying coefficient. This allow for map that have less variation from a point to another. Here is the before / after result of a blur operation on the form
+`heightmap.addOperation(new HexBlurOperation(3, 1));`
+before :
+![Image of FaultCircle generation](https://i.imgur.com/fRs1peN.png)
+After : 
+![FaultCircle generation after Blur](https://i.imgur.com/jiv1heJ.png?1)
 - **Erosion** (FastErosionOperation)
 perform a fast erosion of the map. This is done by moving a part of the dirt on a case to the lowest neighbour if the sloppe is steep enough. This is done for all points of the heightmap, a number of time.
 - Island Operation (IslandOperation)
