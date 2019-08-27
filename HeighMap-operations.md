@@ -1,0 +1,21 @@
+# HeightMap Operation
+Those operation change the height of the heightmap
+- **Seamless** (TorizeOperation)
+This operation try to take the map and make it seamless on one or two axis. To do this, each cell on one side is changed to a mean from itself (55%) and the corresponding cell on the oposite side, as if the two were close (ie the map was a torus)
+
+Before :![Map before operation](https://i.imgur.com/LL9Wrau.png)
+After : ![Map after the operation](https://i.imgur.com/Jflp2CX.png)
+- **HexBlur** (HexBlurOperation)
+ change the height of any point to the mean value of the neighbours, with varying coefficient. This allow for map that have less variation from a point to another. Here is the before / after result of a blur operation on the form
+`heightmap.addOperation(new HexBlurOperation(3, 1));` ( the 3 being the radius of the blur, and the 1 the relative coeffcient of the center to any other point in the radius : here the center is used as any other point)
+
+before :
+![Image of FaultCircle generation](https://i.imgur.com/fRs1peN.png)
+After : 
+![FaultCircle generation after Blur](https://i.imgur.com/jiv1heJ.png?1)
+- **Erosion** (FastErosionOperation)
+perform a fast erosion of the map. This is done by moving a part of the dirt on a case to the lowest neighbour if the sloppe is steep enough. This is done for all points of the heightmap, a number of time.
+- Island Operation (IslandOperation)
+- Power (PowerOperation)
+Change the height of each point of the map to its nth power. The higher the power, the steeper the map will become.
+- Contrast (ContrastOperation) Change the height of each point of the map so that contrast ( a value between -1 and 1)  is decreased / increased. The more a point is from the median (0.5f), the more it is pushed in the direction (increase contrast) or in the reverse direction.
