@@ -65,7 +65,8 @@ Before :![Map before operation](https://i.imgur.com/LL9Wrau.png)
 After : ![Map after the operation](https://i.imgur.com/Jflp2CX.png)
 - **HexBlur** (HexBlurOperation)
  change the height of any point to the mean value of the neighbours, with varying coefficient. This allow for map that have less variation from a point to another. Here is the before / after result of a blur operation on the form
-`heightmap.addOperation(new HexBlurOperation(3, 1));`
+`heightmap.addOperation(new HexBlurOperation(3, 1));` ( the 3 being the radius of the blur, and the 1 the relative coeffcient of the center to any other point in the radius : here the center is used as any other point)
+
 before :
 ![Image of FaultCircle generation](https://i.imgur.com/fRs1peN.png)
 After : 
