@@ -20,6 +20,12 @@ This representation is the simplest that we can get. The idea is, for each cell,
 * advantage : pretty low on the graphic cost.
 * disavantage : pretty low on the graphic possibilities. We can get a texture (& eventually light) using the material, but that's all. 
 
+We can also perturbate the external points to disrupot a little bit the regular aspect of the map.
+To simplify this, the perturbation must be based on the position of the perturbed vertice, so that the use of the same coordinate return the smae perturbation. For example a ¨Perlin noise based on the X/Z coordinates is easy and efficace.
+
+![A Regular version of the map](https://i.imgur.com/W68Fd6W.png)
+![A perturbed version of the same map.](https://i.imgur.com/8W5IRoZ.png)
+
 ## Simple version (Low Quality)
 This representation is a variation on the first one, with more vertices. If the cell in a given direction if of a different height than the source cell, then we will color a little bit darker the two vertices for this direction.
 
