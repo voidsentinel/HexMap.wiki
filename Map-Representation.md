@@ -1,8 +1,10 @@
 So we got a map with hexgonal cell. All we need to do now is to represent it.
 
 # Chunk
-* First thing, it is NOT a good idea to generate a mesh by cell. There is a cost to the number if object in a scene, far greater than the cost for the number of points/triangles in a mesh.
-* Second, since we didn't specify a size for our map, we can not know how many cells will be present, and thus how many points/triangles.
+A few very simple remarks that you will find every where, but bear repeating. 
+* First thing, it is NOT a good idea to generate a mesh by cell. There is a cost to the number of object in a scene, far greater than the cost for the number of points/triangles in a mesh. So you have to create a mesh for several cells, and find a way to get the cell from click on a general mesh.
+* Second, you have to limit the number of data. If you're doing a flat hex cell look (see lower), do not create the mesh for side of a cell when the cell is at the same height than the neighbor. in other therm a cell is not a top mesh with 6 side mesh, but a top with n side, where n is the number of neighbor lower than you.
+* Last, since we didn't specify a size for our map, we can not know how many cells will be present, and thus how many points/triangles.
 
 Our Map representation (`HexGrid`) must thus be separated into several chunk, each one containing the representation of a part of the map. Any operation on the whole grid (such as changing the color filter) will be reported to all chunks composing the grid.
 
