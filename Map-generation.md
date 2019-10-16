@@ -5,7 +5,7 @@ We will create a small hexagonal map (to be more precise, a map with hexagonal c
 Currently, the full map generation is performed by a sequential set of *map operations* that modify the cells attributes
 ![Map generation example](https://i.imgur.com/QjVkf2Z.png)
 ## Map operation
-Map operations are used to set caracteristic the the map's cell. 
+Map operations are used to set caracteristic the the map's cell.  They act on the content of each cell (ie the model), not on the epresentation (ie the visualisation).
 
 Since I'm not sure of the way my maps will be used, I setted for a non-optimal (but easy to use) hashMap in each cell that contains key/values set. Each operation will set the value for one key for all the cells : one operation may set the humidity, another one the temperature and so on...
 
