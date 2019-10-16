@@ -1,5 +1,8 @@
 # Map generation
-The full map generation is performed by a sequential set of *map operations* that modify the cells attributes
+
+We will create a small hexagonal map (to be more precise, a map with hexagonal cells, not a map having an hexgonal shape). Several method for creating such a map will be explored. The main goal is to have a simple way of testing algo on map of different times.
+
+Currently, the full map generation is performed by a sequential set of *map operations* that modify the cells attributes
 ![Map generation example](https://i.imgur.com/QjVkf2Z.png)
 ## Map operation
 Map operations are used to set caracteristic the the map's cell. 
@@ -12,7 +15,7 @@ This operation generate a heightfield and use if to set the height attribute of 
 HeightMapOperation take a set of [heightmap generation objects](https://github.com/voidsentinel/HexMap/wiki/HeightMap-generation) (see later), add the result of the generation for each element of the set. The heightmap is then normalized : DiamondSquare  and Cellular result in a heightmap coming half from the first method and half the second. A set of [heightmap operations](https://github.com/voidsentinel/HexMap/wiki/HeighMap-operations) (see later) can be added to change the values using different methods, such as a Blur.
 - **WaterLevel** (`WaterLevelMapOperation`)
 Determine which height form the limit between water and ground, depending on a % of water cells. 
-    Also define for each cell of the map the distance to the nearest water cell. This last part is done by propagating the water. Difference in height is taken into account : if you are at 5 cell of the water and a neighbor is one elevation higher, it will be at considered 5 (source) + 1 (distance) + 1 (elevation) distance of the water. Except of course if it has a neighbor who is nearest of a water cell, taking into account the height. This mean that the higher you go, the more you are considered near water. The height difference is only taken into account if you are lower than the neighbor. If it is lower, only the distance (1) is taken.
+    Also define for each cell of the map the distance to the nearest water cell. This last part is done by propagating the water. Difference in height is taken into account : if you are at 5 cell of the water and a neighbor is one elevation higher, it will be at considered 5 (source) + 1 (distance) + 1 (elevation) distance of the water. Except of course if it has a neighbor who is nearest of a water cell, taking into account the height. This mean that the higher you go, the less you are considered near water. The height difference is only taken into account if you are lower than the neighbor. If it is lower, only the distance (1) is taken.
 - **Elevation** (`ElevationMapOperation`)
 Transform the height into a elevation (stepped height)
 - **Temperature** (`TemperatureMapOperation`)
