@@ -1,14 +1,12 @@
-So we got a map with hexgonal cell. All we need to do now is to represent it.
+The map generated in the previous step is to be displayed. In the same spirit than the map, accent is put on the ability to test several representation. 
 
 # Chunk
 A few very simple remarks that you will find every where, but bear repeating. 
-* First thing, it is NOT a good idea to generate a mesh by cell. There is a cost to the number of object in a scene, far greater than the cost for the number of points/triangles in a mesh. So you have to create a mesh for several cells, and find a way to get the cell from click on a general mesh.
-* Second, you have to limit the number of data. If you're doing a flat hex cell look (see lower), do not create the mesh for side of a cell when the cell is at the same height than the neighbor. in other therm a cell is not a top mesh with 6 side mesh, but a top with n side, where n is the number of neighbor lower than you.
-* Last, since we didn't specify a size for our map, we can not know how many cells will be present, and thus how many points/triangles.
+* First thing, it is _**NOT**_ a good idea to generate a mesh by cell. There is a cost to the number of object in a scene, far greater than the cost for the number of points/triangles in a mesh. So you have to create a mesh for several cells, and find a way to get the cell from click on a general mesh.
+* Second, you have to limit the number of data. If you're doing a flat hex cell look (see lower), do not create the mesh for side of a cell when the cell is at the same height than the neighbor. in other therm a cell is not a top mesh with 6 side mesh, but a top with n side, where n is the number of neighbor lower than you. This is akin of what minecraft is doing : each world cube is associated only with the faces that fac air. 
+* Last, since we didn't specify a size for our map, we can not know how many cells will be present, and thus how many points/triangles. Our map representation (`HexGrid`) must thus be separated into several chunk, each one containing the representation of a part of the map. Any operation on the whole grid (such as changing the color filter) will be reported to all chunks composing the grid.
 
-Our Map representation (`HexGrid`) must thus be separated into several chunk, each one containing the representation of a part of the map. Any operation on the whole grid (such as changing the color filter) will be reported to all chunks composing the grid.
-
-Each representation contains several parts that are linked: 
+Each chunk representation contains several parts that are linked: 
 - first is a mesh.  it mesh will be generated on the fly, as the map is also generated.
 - a material that indicate the texture to be used and the way it use light
 
