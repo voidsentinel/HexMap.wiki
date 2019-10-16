@@ -4,5 +4,6 @@
 * [HeightMap Generation](https://github.com/voidsentinel/HexMap/wiki/HeightMap-generation)
 * [HeightMap Operations](https://github.com/voidsentinel/HexMap/wiki/HeighMap-operations)
 ### [Map Representation](https://github.com/voidsentinel/HexMap/wiki/Map-representation)
-* [Mesh Generation](https://i.imgur.com/eGzTrYO.png)
+* [Chunk](https://github.com/voidsentinel/HexMap/wiki/Map-representation#chunk)
+* [Mesh Generation](https://github.com/voidsentinel/HexMap/wiki/Map-representation#mesh)
 * [Colors](https://github.com/voidsentinel/HexMap/wiki/Map-Representation#colors)
