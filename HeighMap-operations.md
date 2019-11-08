@@ -16,6 +16,11 @@ After :
 - **Erosion** (FastErosionOperation)
 perform a fast erosion of the map. This is done by moving a part of the dirt on a case to the lowest neighbour if the sloppe is steep enough. This is done for all points of the heightmap, a number of time.
 - Island Operation (IslandOperation)
+use the sinus of the distance to the center (0.0 - 1.0)*PI/4 as a coefficient for the height in each point. This transform the map into an island. It is possible to use a coefficient to get ring effects. The default value (1.5) mean that the center of the island will not be the highest point.
+Before : 
+![Map before Island Operation](https://i.imgur.com/EGMb675.png)
+After : 
+![Map after Island Operation](https://i.imgur.com/5DYprn1.png)
 - Power (PowerOperation)
 Change the height of each point of the map to its nth power. The higher the power, the steeper the map will become.
 - Contrast (ContrastOperation) Change the height of each point of the map so that contrast ( a value between -1 and 1)  is decreased / increased. The more a point is from the median (0.5f), the more it is pushed in the direction (increase contrast) or in the reverse direction.
