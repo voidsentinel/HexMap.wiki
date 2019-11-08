@@ -21,6 +21,8 @@ Before :
 ![Map before Island Operation](https://i.imgur.com/EGMb675.png)
 After : 
 ![Map after Island Operation](https://i.imgur.com/5DYprn1.png)
+You may notice that the emerged terrain not the same. This is because the waterLevelOperation (a map operation, not a heightmap one) is done after the height modification. Since there is more low level cell (à height) on the border, the general waterlevel is lower, thus more cells are emerged. If we calculate the waterlevel before performing the IslandOperation, the some element are conserved but much more celles are underwater (since we multiply each cell height between 0 and 1, most are lower than initially, and much of the border are underwater)
+![Island Operation after the waterLevel determination](https://i.imgur.com/XTcY0hV.png)
 - Power (PowerOperation)
 Change the height of each point of the map to its nth power. The higher the power, the steeper the map will become.
 - Contrast (ContrastOperation) Change the height of each point of the map so that contrast ( a value between -1 and 1)  is decreased / increased. The more a point is from the median (0.5f), the more it is pushed in the direction (increase contrast) or in the reverse direction.
