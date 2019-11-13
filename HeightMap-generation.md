@@ -1,3 +1,5 @@
+_**Currently under change to allow a sequence of operation/generation, eventually merging the two approach (using a generation as an operation)**_
+
 # HeightMap generation
 This operation generate the height at any point of the map (ie a height map). 
 The result is a table of float with values between 0 and 1. 
