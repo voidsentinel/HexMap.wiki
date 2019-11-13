@@ -13,6 +13,8 @@ Map operation are sometime order-specific : Biome determination for example need
 - **Height** (`HeightMapOperation`)
 This operation generate a heightfield and use if to set the height attribute of the cells. This is the first operation that should be performed. 
 HeightMapOperation take a set of [heightmap generation objects](https://github.com/voidsentinel/HexMap/wiki/HeightMap-generation) (see later), add the result of the generation for each element of the set. The heightmap is then normalized : DiamondSquare  and Cellular result in a heightmap coming half from the first method and half the second. A set of [heightmap operations](https://github.com/voidsentinel/HexMap/wiki/HeighMap-operations) (see later) can be added to change the values using different methods, such as a Blur.
+
+_**Currently under change to allow a sequence of operation/generation, eventually merging the two approach (using a generation as an operation)**_
 - **WaterLevel** (`WaterLevelMapOperation`)
 Determine which height form the limit between water and ground, depending on a % of water cells. 
     Also define for each cell of the map the distance to the nearest water cell. This last part is done by propagating the water. Difference in height is taken into account : if you are at 5 cell of the water and a neighbor is one elevation higher, it will be at considered 5 (source) + 1 (distance) + 1 (elevation) distance of the water. Except of course if it has a neighbor who is nearest of a water cell, taking into account the height. This mean that the higher you go, the less you are considered near water. The height difference is only taken into account if you are lower than the neighbor. If it is lower, only the distance (1) is taken.
