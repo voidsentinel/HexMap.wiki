@@ -1,6 +1,6 @@
 # HeightMap Operation
 Those operation change the height of the heightmap
-- **Seamless** (TorusOperation)
+- **Seamless** ([`TorusOperation`](https://github.com/voidsentinel/HexMap/blob/master/HexMap/src/org/voidsentinel/hexmap/model/mapgenerator/heightmap/operation/TorusOperation.java))
 This operation try to take the map and make it seamless on one or two axis. To perform this, each cell is mixed with its 4 opposite (x, y, and x-y), the coefficient going from 1 (each cell has the same coefficient) to 0 (the cell has no impact) depending on the distance relative to the medium position on x or y : for the y axis, if you are at the border the y coeff is 1, if you are near the middle, the coeff is 0. In the first case, the other cell (on the y axis) has the same importance than the source cell, in the latest, it has no influence.
 
 Before :![Map before operation](https://i.imgur.com/0xYNduS.png)
