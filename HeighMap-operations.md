@@ -1,10 +1,11 @@
 # HeightMap Operation
 Those operation change the height of the heightmap
 - **Seamless** (TorizeOperation)
-This operation try to take the map and make it seamless on one or two axis. To do this, each cell on one side is changed to a mean from itself (55%) and the corresponding cell on the oposite side, as if the two were close (ie the map was a torus)
+This operation try to take the map and make it seamless on one or two axis. To perform this, each cell is mixed with its 4 opposite (x, y, and x-y), the coefficient going from 1 (each cell has the same coefficient) to 0 (the cell has no impact) depending on the position relative to the medium position on x or y : for the y axis, if you are at the border the y coeff is 1, if you are near the middel, the coeff is 0. In the first case, the other cell (on the y exis) has the same importance than the source cell, in the latest, it has no imnfluence.
 
-Before :![Map before operation](https://i.imgur.com/LL9Wrau.png)
-After : ![Map after the operation](https://i.imgur.com/Jflp2CX.png)
+Before :![Map before operation](https://i.imgur.com/0xYNduS.png)
+After, on both axis : ![Map after the operation](https://i.imgur.com/D9DwSzM.png)
+After, on vertical axis only : ![Map after the operation](https://i.imgur.com/6QYSFnm.png)
 - **HexBlur** (HexBlurOperation)
  change the height of any point to the mean value of the neighbours, with varying coefficient. This allow for map that have less variation from a point to another. Here is the before / after result of a blur operation on the form
 `heightmap.addOperation(new HexBlurOperation(3, 1));` ( the 3 being the radius of the blur, and the 1 the relative coeffcient of the center to any other point in the radius : here the center is used as any other point)
